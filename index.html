@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>خريطة عزل DMA | OMAR ABDELALL</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#10131c,#eef1fa);--mute:light-dark(#5a6072,#a3aac0);--line:light-dark(#d5d9e4,#2b3147);--bar:light-dark(#1240e0,#16245f);--panel:light-dark(#fff,#121728);--land:light-dark(#f4f6fb,#0e1322);--main:light-dark(#1240e0,#7f9bff);--pipe:light-dark(#86a4f2,#4a63b8);--red:#e0322b;--org:#e8701a;--pur:#7a4bd0;--yel:#c98a00;--sky:#1d8fc4;--ok:#138a5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:0 14px;cursor:pointer}
+:focus-visible{outline:3px solid #ffb000;outline-offset:1px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--bar);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+h1{font-size:19px;margin:0;font-weight:700;line-height:1.2}h1 small{display:block;font-size:13px;font-weight:500;opacity:.92;margin-top:3px}
+header p{margin:0;font-size:14px;opacity:.95}
+header .grow{flex:1 1 220px;display:flex;gap:8px}
+#zone{flex:1;height:44px;border-radius:6px;border:0;padding:0 10px;font-size:16px;background:#fff;color:#10131c}
+#chips{display:flex;gap:6px;padding:8px 16px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--panel)}
+#chips button{flex:none;display:flex;align-items:center;gap:7px;font-size:14px;padding:0 11px}
+#chips button[aria-pressed=false]{opacity:.45}
+#chips i{width:12px;height:12px;border-radius:2px;flex:none}
+main{flex:1;display:flex;min-height:0}
+#map{flex:1;position:relative;background:var(--land)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#tools{position:absolute;inset-inline-start:12px;top:12px;display:grid;gap:6px}
+#tools button{width:44px;padding:0;font-size:22px;line-height:1}
+#wait{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;color:var(--mute);background:var(--land);z-index:2;padding:16px}
+#lock{display:grid;gap:10px;width:min(320px,100%);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:20px}#lock[hidden]{display:none}
+#lock h2{margin:0;font-size:19px}#pw{height:46px;border:1px solid var(--line);border-radius:6px;padding:0 12px;background:var(--bg);font-size:18px;letter-spacing:.04em;width:100%}
+#lock .ck{display:flex;gap:8px;align-items:center;font-size:15px;min-height:32px}#lock .ck input{width:20px;height:20px}#go{background:var(--bar);color:#fff;border-color:var(--bar);font-weight:700}#lm{margin:0;min-height:1.5em;font-size:14px;color:var(--red)}
+#send{border:1px solid var(--ok);border-radius:6px;padding:10px 12px;margin-bottom:12px}#send p{margin:0 0 8px}
+aside{width:360px;overflow-y:auto;border-inline-start:1px solid var(--line);background:var(--panel);padding:14px 16px}
+aside h2{font-size:20px;margin:0 0 2px;line-height:1.25}
+aside .st{font-weight:700}
+aside dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0}
+aside dt{color:var(--mute)}aside dd{margin:0;overflow-wrap:anywhere}
+.warn{background:light-dark(#fff0e0,#3a2208);border:1px solid var(--org);border-radius:6px;padding:8px 10px;margin:10px 0}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.acts a{grid-column:1/-1;min-height:44px;display:grid;place-items:center;border-radius:6px;background:var(--bar);color:#fff;text-decoration:none;font-weight:500}
+.acts button.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px;font-size:16px}
+#list button{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;width:100%;text-align:start;padding:8px 10px;margin-top:6px;align-items:center}
+#list small{color:var(--mute);font-size:13px;grid-column:2/-1}
+#list b{font-weight:700}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--ok)}
+.note{color:var(--mute);font-size:14px}
+@media(max-width:760px){main{flex-direction:column}aside{width:auto;height:44%;border-inline-start:0;border-top:1px solid var(--line)}header p{display:none}}
+</style>
+<header>
+  <h1>خريطة عزل DMA<small id="by">إعداد: OMAR ABDELALL</small></h1>
+  <p id="sum"></p>
+  <div class="grow"><select id="zone" aria-label="اختار الـ DMA"><option value="">كل المناطق</option></select></div>
+</header>
+<div id="chips" role="group" aria-label="أنواع العلامات"></div>
+<main>
+  <div id="map"><canvas id="cv" aria-label="الخريطة"></canvas><div id="wait"><form id="lock" hidden><h2>خريطة عزل DMA</h2><label for="pw">الباسورد</label><input id="pw" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx"><label class="ck"><input id="mem" type="checkbox" checked> افتكره على الجهاز ده</label><button id="go">افتح</button><p id="lm" role="status"></p></form><span id="wt">بيحمّل الخريطة…</span></div>
+    <div id="tools"><button id="in" aria-label="قرّب">+</button><button id="out" aria-label="بعّد">−</button><button id="all" aria-label="كل الخريطة" style="font-size:15px">كل</button></div></div>
+  <aside id="side" aria-live="polite"><h2>اختار منطقة أو دوس على علامة</h2><p class="note">العلامة الحمرا مكان لسه مفتوح. دوس عليها تعرف القطر والمحبس، وسجّل نتيجة الموقع.</p></aside>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('cv'),cx=cv.getContext('2d'),css=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
+const K=[['مفتوح بين منطقتين','--red'],['داخل من بره من غير عداد','--org'],['فلوميتر مش واصل','--pur'],['وصلة محتملة','--yel'],['جزء من غير مدخل','--sky']],S={'معزولة':'#1baf7a','قربت تتعزل':'#f0b429','لسه مش معزولة':'#e0322b','من غير فلوميتر':'#9aa1b3','ملغية':'#4b5060'};
+let D,P,Z={},on=[1,1,0,0,0],zone='',sel=null,site={},mine={},db=null,C={},v={x:0,y:0,k:.001},dpr=1,W=0,H=0,mains,news,tiles=new Map(),polys=[],raf=0,noteT;
+const dec=a=>{const r=[];let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];r.push(x,y)}return r},add=(p,r,z)=>{p.moveTo(r[0],r[1]);for(let i=2;i<r.length;i+=2)p.lineTo(r[i],r[i+1]);if(z)p.closePath()};
+const colors=()=>{for(const n of['--ink','--mute','--main','--pipe','--land','--ok','--red','--org','--pur','--yel','--sky','--bg'])C[n]=css(n)};
+const done=p=>!!(site[p[14]]&&site[p[14]].r),hit=(p,n)=>p[16]===Z[n].g||p[17]===Z[n].g,open=n=>P.filter(p=>p[3]<2&&hit(p,n)),el=(t,o={},...c)=>{const e=Object.assign(document.createElement(t),o);e.append(...c);return e};
+const live=n=>{const z=Z[n],o=open(n),l=o.filter(p=>!done(p)).length;return{z,o,l,s:z.s==='ملغية'||z.s==='من غير فلوميتر'?z.s:l===0?'معزولة':l<=5?'قربت تتعزل':'لسه مش معزولة'}};
+const ask=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+const shown=p=>on[p[3]]&&(!zone||hit(p,zone));
+function draw(){raf=0;if(!D)return;cx.setTransform(1,0,0,1,0,0);cx.fillStyle=C['--land'];cx.fillRect(0,0,cv.width,cv.height);
+  const k=v.k*dpr;cx.setTransform(k,0,0,-k,cv.width/2-v.x*k,cv.height/2+v.y*k);const px=1/v.k,x0=v.x-W/2*px,x1=v.x+W/2*px,y0=v.y-H/2*px,y1=v.y+H/2*px;
+  for(const q of polys){if(q.x1<x0||q.x0>x1||q.y1<y0||q.y0>y1)continue;cx.fillStyle=S[q.s];cx.globalAlpha=zone&&q.n!==zone?.08:v.k>.06?.1:.34;cx.fill(q.p);cx.globalAlpha=1;cx.strokeStyle=q.n===zone?C['--ink']:C['--mute'];cx.lineWidth=(q.n===zone?2.6:.9)*px;cx.setLineDash([7*px,4*px]);cx.stroke(q.p);cx.setLineDash([])}
+  cx.lineJoin='round';if(v.k>.02){cx.strokeStyle=C['--pipe'];cx.lineWidth=(v.k>.12?2:1.1)*px;for(let i=Math.floor(x0/1e4);i<=x1/1e4;i++)for(let j=Math.floor(y0/1e4);j<=y1/1e4;j++){const t=tiles.get(i+'_'+j);if(t)cx.stroke(t)}}
+  cx.strokeStyle=C['--main'];cx.lineWidth=(v.k>.12?4:v.k>.02?2:.8)*px;cx.stroke(mains);cx.strokeStyle='#d03b8a';cx.lineWidth=(v.k>.05?4:2)*px;cx.stroke(news);
+  cx.setTransform(dpr,0,0,dpr,0,0);const X=x=>(x-v.x)*v.k+W/2,Y=y=>H/2-(y-v.y)*v.k;
+  if(v.k>.012)for(const f of D.f){const x=X(f[0]),y=Y(f[1]);if(x<0||y<0||x>W||y>H)continue;cx.beginPath();cx.arc(x,y,v.k>.08?8:4.5,0,7);cx.fillStyle='#fff';cx.fill();cx.lineWidth=3;cx.strokeStyle='#10131c';cx.stroke();if(v.k>.15){cx.fillStyle=C['--ink'];cx.font='500 13px "IBM Plex Sans Arabic",sans-serif';cx.textAlign='center';cx.fillText(f[2],x,y+24)}}
+  if(v.k>.0045){cx.font='700 13px "IBM Plex Sans Arabic",sans-serif';cx.textAlign='center';for(const q of polys){const x=X(q.l[0]),y=Y(q.l[1]);if(x<0||y<0||x>W||y>H)continue;const t=v.k>.011?q.n:q.n.split('-').pop();cx.lineWidth=4;cx.strokeStyle=C['--bg'];cx.strokeText(t,x,y);cx.fillStyle=C['--ink'];cx.fillText(t,x,y)}}
+  const r=v.k>.05?13:v.k>.012?9:zone?7:3.4;for(const p of P){if(!shown(p))continue;const x=X(p[1]),y=Y(p[2]);if(x<-20||y<-20||x>W+20||y>H+20)continue;sign(x,y,r,p,p===sel)}}
+function sign(x,y,r,p,s){const c=done(p)?C['--ok']:C[K[p[3]][1]];cx.beginPath();if(p[3]<2&&!done(p)){cx.moveTo(x,y-r*1.15);cx.lineTo(x+r*1.1,y+r*.8);cx.lineTo(x-r*1.1,y+r*.8);cx.closePath()}else if(p[3]===2)cx.rect(x-r*.8,y-r*.8,r*1.6,r*1.6);else cx.arc(x,y,r*.85,0,7);cx.fillStyle=c;cx.fill();if(r>5){cx.lineWidth=s?4:1.6;cx.strokeStyle=s?C['--ink']:'#fff';cx.stroke();cx.fillStyle='#fff';cx.font=`700 ${r*1.15}px "IBM Plex Sans Arabic",sans-serif`;cx.textAlign='center';cx.fillText(done(p)?'✓':p[3]>2?'?':'!',x,y+r*.55)}}
+function size(){const b=$('map').getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=b.width;H=b.height;cv.width=W*dpr;cv.height=H*dpr;ask()}
+function fit(b,m=1.12){v.x=(b[0]+b[2])/2;v.y=(b[1]+b[3])/2;v.k=Math.min(W/((b[2]-b[0])*m),H/((b[3]-b[1])*m));ask()}
+const box=l=>l.reduce((b,q)=>[Math.min(b[0],q.x0),Math.min(b[1],q.y0),Math.max(b[2],q.x1),Math.max(b[3],q.y1)],[1e9,1e9,-1e9,-1e9]);
+const zoom=(f,x=W/2,y=H/2)=>{const k=Math.max(.0004,Math.min(3,v.k*f)),g=1/v.k-1/k;v.x+=(x-W/2)*g;v.y-=(y-H/2)*g;v.k=k;ask()};
+function paint(){for(const q of polys)q.s=live(q.n).s;const a=P.filter(p=>p[3]<2),d=a.filter(done).length,i=polys.filter(q=>q.s==='معزولة').length;$('sum').textContent=`${i} منطقة معزولة · ${a.length-d} مكان لسه مفتوح`;ask()}
+function showZone(){sel=null;const s=$('side');s.replaceChildren();try{return zoneList(s)}finally{sendBox(s)}}
+function zoneList(s){if(!zone){s.append(el('h2',{textContent:'كل المناطق'}));const n={};polys.forEach(q=>n[q.s]=(n[q.s]||0)+1);const l=el('dl');for(const k in S)l.append(el('dt',{},el('span',{textContent:'■ ',style:`color:${S[k]}`}),k),el('dd',{textContent:n[k]||0}));s.append(l,el('p',{className:'note',textContent:'اختار منطقة من فوق، أو دوس على علامة في الخريطة.'}));return}
+  const q=live(zone),t=q.o.length,b=el('div',{className:'bar'},el('i',{style:`width:${t?(t-q.l)/t*100:100}%`})),l=el('div',{id:'list'});s.append(el('h2',{textContent:zone}),el('div',{className:'st',textContent:q.s}),el('p',{className:'note',textContent:`${q.z.a} · ${q.z.f} فلوميتر · ${q.z.c.toLocaleString('en')} عداد`}),el('div',{textContent:`خلص ${t-q.l} من ${t} مكان`}),b,l);
+  P.filter(p=>hit(p,zone)).filter(p=>on[p[3]]).forEach(p=>{const e=el('button',{},el('b',{textContent:done(p)?'✓':p[0],style:`color:var(${done(p)?'--ok':K[p[3]][1]})`}),el('span',{textContent:p[3]<2?`قطر ${p[7]} مع ${p[16]===Z[zone].g?p[6]:p[5]}`:K[p[3]][0]}),el('span',{textContent:p[3]<2?(p[15]?'محبس قائم':'محبس جديد'):''}),el('small',{textContent:p[11]||p[8]}));e.onclick=()=>pick(p,1);l.append(e)})}
+function pick(p,go){sel=p;if(go){v.x=p[1];v.y=p[2];v.k=Math.max(v.k,.14)}const s=$('side'),r=site[p[14]]||{},l=el('dl'),row=(a,b)=>b&&l.append(el('dt',{textContent:a}),el('dd',{textContent:b}));s.replaceChildren();s.scrollTop=0;
+  s.append(el('h2',{textContent:`علامة رقم ${p[0]}`}),el('div',{className:'st',textContent:K[p[3]][0],style:`color:var(${K[p[3]][1]})`}));row('المنطقة',p[5]);row('مع',p[6]);if(p[7])row('القطر',p[7]);row(p[3]===2?'الغرفة':'المحبس',p[8]||(p[3]<2?'مفيش محبس قريب':''));row('المطلوب',p[9]);row('الشارع',p[11]);s.append(l);
+  if(p[3]<2&&p[10])s.append(el('div',{className:'warn',textContent:`ماتقفلش قبل ما تتأكد: في الرسم ده المدخل الوحيد لـ ${p[10].toLocaleString('en')} عداد.`}));
+  const a=el('div',{className:'acts'},el('a',{href:`https://www.google.com/maps?q=${p[12]},${p[13]}`,target:'_blank',rel:'noopener',textContent:'افتح المكان في خرائط جوجل'})),opts=p[3]<2?['اتقفل','مش واصل']:p[3]===3?['واصل','مش واصل']:['اتراجع'];
+  opts.forEach(o=>{const e=el('button',{textContent:o,className:r.r===o?'on':''});e.onclick=()=>save(p,{r:r.r===o?'':o});a.append(e)});const n=el('textarea',{id:'note',placeholder:'ملاحظة من الموقع',value:r.n||''});n.setAttribute('aria-label','ملاحظة من الموقع');n.oninput=()=>{clearTimeout(noteT);noteT=setTimeout(()=>save(p,{n:n.value},1),900)};s.append(a,n,el('p',{id:'msg',className:'note',textContent:msg()}));
+  const b=el('button',{textContent:'رجوع لقائمة المنطقة'});b.onclick=()=>{setZone(zone||p[5],0)};s.append(b);ask()}
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const msg=()=>'النتيجة بتتحفظ على الجهاز ده. لما تخلّص، ابعتها من زرار «ابعت النتايج».';
+const waiting=()=>Object.entries(mine).filter(([k,m])=>!m.s&&(m.r||m.n)).map(([k,m])=>m);
+function sendBox(s){const w=waiting();if(!w.length)return;const t='نتايج العزل\n'+w.map(m=>`#${m.no}: ${m.r||''}${m.n?' - '+m.n.replace(/\s+/g,' '):''}`).join('\n'),a=el('div',{className:'acts'},el('a',{href:'https://wa.me/?text='+encodeURIComponent(t),target:'_blank',rel:'noopener',textContent:'ابعت النتايج واتساب'})),c=el('button',{textContent:'انسخها'}),d=el('button',{textContent:'اتبعتت'});c.onclick=async()=>{try{await navigator.clipboard.writeText(t);c.textContent='اتنسخت'}catch(e){const x=el('textarea',{value:t});a.before(x);x.select()}};d.onclick=()=>{w.forEach(m=>m.s=1);store('dma-site',mine);sel?pick(sel):showZone()};a.append(c,d);s.prepend(el('div',{id:'send'},el('p',{textContent:`${w.length} نتيجة لسه ماتبعتتش.`}),a))}
+async function save(p,c,quiet){const k=p[14],n={r:'',n:'',...site[k],...c,no:p[0],a:p[5],b:p[6],t:Date.now()};delete n.s;site[k]=n;if(n.r||n.n)mine[k]=n;else delete mine[k];store('dma-site',mine);paint();if(!quiet)pick(p);$('msg')&&($('msg').textContent='اتحفظت على الجهاز ده.');}
+function setZone(n,go=1){zone=n;$('zone').value=n;showZone();if(go)fit(box(n?polys.filter(q=>q.n===n):polys));ask()}
+function start(d){D=d;P=d.p;mains=new Path2D();d.m.forEach(a=>add(mains,dec(a)));d.d.forEach(a=>{const r=dec(a),k=Math.floor(r[0]/1e4)+'_'+Math.floor(r[1]/1e4);if(!tiles.has(k))tiles.set(k,new Path2D());add(tiles.get(k),r)});
+  d.z.forEach(z=>{Z[z.n]=z;const p=new Path2D(),b=[1e9,1e9,-1e9,-1e9];z.r.forEach(a=>{const r=dec(a);add(p,r,1);for(let i=0;i<r.length;i+=2){b[0]=Math.min(b[0],r[i]);b[1]=Math.min(b[1],r[i+1]);b[2]=Math.max(b[2],r[i]);b[3]=Math.max(b[3],r[i+1])}});polys.push({n:z.n,p,s:z.s,l:z.l,x0:b[0],y0:b[1],x1:b[2],y1:b[3]});$('zone').append(el('option',{value:z.n,textContent:`\u200f${z.n}\u200f: ${z.o} مفتوح`}))});
+  news=new Path2D();(d.x||[]).forEach(a=>add(news,dec(a)));if(d.by)$('by').textContent=`إعداد: ${d.by} · آخر تحديث ${new Date(d.t*1000).toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})}`;
+  const n=K.map((_,i)=>P.filter(p=>p[3]===i).length);K.forEach((k,i)=>{const b=el('button',{},el('i',{style:`background:var(${k[1]})`}),`${k[0]} (${n[i]})`);b.setAttribute('aria-pressed',!!on[i]);b.onclick=()=>{on[i]=on[i]?0:1;b.setAttribute('aria-pressed',!!on[i]);if(!sel)showZone();ask()};$('chips').append(b)});
+  $('wait').remove();colors();size();paint();const h=decodeURIComponent(location.hash.slice(1));setZone(Z[h]?h:'')}
+$('zone').onchange=e=>{setZone(e.target.value);if(e.target.value)location.hash=e.target.value};
+$('in').onclick=()=>zoom(1.7);$('out').onclick=()=>zoom(1/1.7);$('all').onclick=()=>setZone('');
+const pt=new Map();let mv=0,pd=0;const at=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,at(e));if(pt.size===1)mv=0;pd=0});
+cv.addEventListener('pointermove',e=>{if(!pt.has(e.pointerId))return;const a=pt.get(e.pointerId),b=at(e);if(pt.size===1){v.x-=(b[0]-a[0])/v.k;v.y+=(b[1]-a[1])/v.k;mv+=Math.abs(b[0]-a[0])+Math.abs(b[1]-a[1]);ask()}pt.set(e.pointerId,b);if(pt.size===2){mv=99;const[p,q]=[...pt.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(pd)zoom(d/pd,(p[0]+q[0])/2,(p[1]+q[1])/2);pd=d}});
+const up=e=>{if(!pt.delete(e.pointerId)||pt.size||mv>8||e.type==='pointercancel')return;const[a,b]=at(e);let g=null,m=24;for(const p of P){if(!shown(p))continue;const d=Math.hypot((p[1]-v.x)*v.k+W/2-a,H/2-(p[2]-v.y)*v.k-b);if(d<m){m=d;g=p}}if(g)return pick(g,v.k<.03);const x=v.x+(a-W/2)/v.k,y=v.y-(b-H/2)/v.k;cx.setTransform(1,0,0,1,0,0);const q=polys.find(q=>x>q.x0&&x<q.x1&&y>q.y0&&y<q.y1&&cx.isPointInPath(q.p,x,y));if(q&&q.n!==zone)setZone(q.n,v.k<.02)};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('wheel',e=>{e.preventDefault();const[a,b]=at(e);zoom(Math.exp(-e.deltaY*.0016),a,b)},{passive:false});
+new ResizeObserver(size).observe($('map'));const th=()=>{colors();ask()};matchMedia('(prefers-color-scheme:dark)').addEventListener('change',th);new MutationObserver(th).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// the two files are locked with the password: AES-CTR, and an HMAC that says whether the password is right
+const bytes=s=>{const b=atob(s.trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u},clean=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+async function keysOf(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(clean(pw)),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:300000},k,512);return[await crypto.subtle.importKey('raw',b.slice(0,32),'AES-CTR',false,['decrypt']),await crypto.subtle.importKey('raw',b.slice(32),{name:'HMAC',hash:'SHA-256'},false,['verify'])]}
+async function open_(u,k){const e=u.length-32;if(!await crypto.subtle.verify('HMAC',k[1],u.slice(e),u.slice(0,e)))return null;const c=await crypto.subtle.decrypt({name:'AES-CTR',counter:u.slice(20,36),length:64},k[0],u.slice(36,e));return JSON.parse(await new Response(new Blob([c]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+const get=async f=>{const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw r.status;return bytes(await r.text())},say=t=>{$('wt').textContent=t};
+let L_,B_;const base=get('base.txt');base.catch(()=>{});
+async function enter(pw,quiet){const k=await keysOf(pw,L_.slice(4,20)),d=await open_(L_,k);if(!d){store('dma-pw',null);$('lock').hidden=false;say('');$('go').disabled=false;$('lm').textContent=quiet?'الباسورد اتغير، اكتب الجديد.':'الباسورد غلط.';$('pw').focus();return}
+  $('lock').hidden=true;say('بيحمّل الخريطة…');if($('mem').checked)store('dma-pw',clean(pw));const b=await open_(await base,k);if(!b)throw'base';mine=store('dma-site')||{};site={...mine};start({...b,...d});}
+const bad=e=>{$('lock')&&($('lock').hidden=true);$('wt')&&say(typeof DecompressionStream==='undefined'?'المتصفح ده قديم. افتح الصفحة من كروم حديث.':'الخريطة ماحمّلتش. اعمل تحديث للصفحة.');console.error(e)};
+$('lock').onsubmit=e=>{e.preventDefault();if(!clean($('pw').value))return;$('go').disabled=true;$('lm').textContent='';enter($('pw').value).catch(bad)};
+get('live.txt').then(async u=>{L_=u;const p=store('dma-pw');if(p)return enter(p,1);say('');$('lock').hidden=false;$('pw').focus()}).catch(bad);
+}
+</script>
+</body>
+</html>
